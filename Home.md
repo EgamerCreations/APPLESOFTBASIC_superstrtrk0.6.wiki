@@ -2,16 +2,12 @@
 
 ### A simple text Star-Trek inspired game coded in Applesoft BASIC
 
-#### WARNING: This game is in *beta*, so there may be bugs and/or missing features. If you notice an issue, please notify me with the "Issues" tab.
-
 Hey guys! This is Super Str Trk, a simple passion project I spent about 30 minutes on and was made in [Applesoft BASIC](https://calormen.com/jsbasic/ "Applesoft BASIC Emulator"). (Read a little bit more about Applesoft BASIC from my other repository README, [here](https://github.com/EgamerCreations/APPLESOFT_BASIC/blob/main/README.md "My other Applesoft BASIC repository").)
 
-To use this program, you take the old-school approach and type in **text commands**, e.g. "NAV". (There's no `split()` function in BASIC, so you can't even do something like "NAV 2 1", you have to do "NAV", then "2", then "1".) (You can view a list of commands below.) You can move, shoot, and dock while fighting Klingons, who are invading the solar system! There are 9 sectors, which you have to navigate through and destory the Klingons. The game is pretty easy, and very simple, but I built it. Also, you can only name variables with up to ***two letters***, so the variables are pretty... uh, scrambled and unobvious as to what they stand for at first glance. Here are some important ones, in case you want to remix/remake/experiment with the code. (If not, you can skip this.) By the way, the "$" indicates it's a **string**, and it doesn't count towards the name limit.
+To use this program, you take the old-school approach and type in **text commands**, e.g. "NAV". There is no `split()` function in BASIC, so you can't do something like "NAV 2 1", you have to do "NAV", then "2", then "1". (You can view a list of commands below.) You can move, shoot, and dock while fighting Klingons, who are invading the solar system! There are 9 sectors, which you have to navigate through and destroy the Klingons. The game is pretty easy, and very simple, but I built it. Also, you can only name variables with up to ***two letters***, so the variables are pretty... er, scrambled and unobvious as to what they stand for at first glance. Here are some important ones, in case you want to remix/remake/experiment with the code. (If not, you can skip this.) In Applesoft BASIC, the "$" indicates it's a **string**, and it doesn't count towards the name limit.
 
 
 ### Variables Documentation
-
-
 - **GI$**: General Input String. Used whenever you just need to store a user input (or any string) for a few lines of code. **It should never be used to store important data, or for a long amount of time.**
 - **GN**: General Number. Same as **GI$**, but a) for numbers, and b) probably not as useful for user inputs. **It should never be used to store important data, or for a long amount of time.**
 - **CO$**: Command. Stores the user command (e.g. "NAV", "SHE", "PHA".)
@@ -40,13 +36,11 @@ To use this program, you take the old-school approach and type in **text command
 All of the other variables I either forgot what they were (lol) or they aren't really important or only show up once or twice.
 
 
-### Game Loop (again, for remixing or remaking code)
-
-
+### Game Loop
 The (over-simplified) game loop looks something like this:
 
 1. Ask user for difficulty, name, and ship name.
-2. Initalize variables based on provided difficulty.
+2. Initialize variables based on provided difficulty.
 3. Display mission brief.
 4. **Ask user for command.**
 5. Execute command.
@@ -60,10 +54,7 @@ The (over-simplified) game loop looks something like this:
 
 
 ### Commands
-
-
 So now let's take a look at some **commands**. The first, **bold**, word, is the **root command**. This is the first command you will need to type. The other words, seperated by commas and in *italics*, are **arguments**. These are inputs you'll have to input after the root command. If there are no arguments, you don't need to type them in, and you just need to type the **root** to activate the command.
-
 
 - **NAV**, *Course, Warp*: Moves your ship. A **course** of 1 is right. 2 is up; 3 is left, and 4 is down. **Warp** is how many sectors to move in that direction. How many sectors you can move is controlled by the `mw` variable in the code.
 - **SRS**: Shows your immediate surroundings - that is to say, inside the sector you're currently in. A "K" is a Klingon ship, ! is a starbase, "E" is your ship, and an * is an empty space. (The placement doesn't matter - you can't move around *inside* the sector at all... *yet. ;)* )
@@ -73,7 +64,6 @@ So now let's take a look at some **commands**. The first, **bold**, word, is the
 - **SHE**, *Power*: Adds/removes **power** from the Shields. **Power** is taken from your ship's total energy. Shields subtract damage from a Klingon phaser.
 - **STAT**: Shows your ship's stats.
 - **DAM**: Shows a list of systems and whether they're online (working) or not.
-
 
 (I've provided *some* comments about what subroutines do what, but they're few and far between, so you'll probably just have to work things out on your own. Sorry :/)
 
@@ -96,7 +86,7 @@ Now let's add another variable, **b**, which is the amount of damage that's miti
 
 Now, you just take `a - b`, and that's how much damage the Klingon does to you.
 
-##### Shield damage equation
+##### Shield Damage equation
 `sh = ((sh-(kh/dk)))`
 Alright, this is simple. We already know what all the variables in this equation are. We just subtract the shields by `kh/dk`, or `Klingon Health ÷ Klingon Damage Multipler`.
 
@@ -104,5 +94,5 @@ Alright, this is simple. We already know what all the variables in this equation
 `kh = (kh - (ph / 1.5))`
 Alright, let's look at this one. We already know what `kh` is. `ph` is **phaser strength**, or how much energy you put in the phaser blast. So we're just subtracting `ph / 1.5` from the Klingon health (or `kh`). e.g. if the Klingon health was 250, and we put 220 energy into the phasers, then we'd do approximatley **103** damage to the Klingon.
 
-
-### 
+### ADMINSETUP
+When the game asks for your name, you can input "ADMINSETUP" to enter an ADMINSETUP subroutine where you can input the starting health, energy, shields, etc.
